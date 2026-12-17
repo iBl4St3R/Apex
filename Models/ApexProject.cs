@@ -24,6 +24,10 @@ public class ApexProject
     [JsonPropertyName("themeOverride")]
     public string ThemeOverride { get; set; } = "system";
 
+    /// <summary>relativePath of the card the board centers on when opened (null = fit all).</summary>
+    [JsonPropertyName("startCard")]
+    public string? StartCard { get; set; }
+
     [JsonPropertyName("categories")]
     public List<Category> Categories { get; set; } = new();
 

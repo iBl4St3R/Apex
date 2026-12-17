@@ -103,20 +103,14 @@ public static class ExportService
                     src.StartsWith("data:"))
                     continue;
 
-                // Pomiń obrazki z .images/ — już obsłużone wyżej
-                if (src.StartsWith(".images/", StringComparison.OrdinalIgnoreCase) ||
-                    src.StartsWith(".images\\", StringComparison.OrdinalIgnoreCase))
-                    continue;
-
                 // Sprawdź rozszerzenie
                 string ext = Path.GetExtension(src);
                 if (!imgExtensions.Contains(ext)) continue;
 
-                // Rozwiąż ścieżkę względem folderu notatki
+                // Folder notatki → foldery wyżej → .images/
                 string noteDir = Path.GetDirectoryName(fullPath) ?? rootFolder;
-                string imgFullPath = Path.GetFullPath(Path.Combine(noteDir, src));
-
-                if (!File.Exists(imgFullPath)) continue;
+                string? imgFullPath = FileService.ResolveImagePath(noteDir, src);
+                if (imgFullPath == null) continue;
 
                 // Kopiuj do folderu wynikowego (tylko nazwa pliku — bez podfolderów)
                 string destName = Path.GetFileName(imgFullPath);
@@ -158,10 +152,12 @@ public static class ExportService
             string previewHtml = Markdown.ToHtml(previewMarkdown, Pipeline);
 
             // ── Fix 1: dodaj prefix folderu obrazków ──────────────────────────
-            string imgPrefixPattern = @"(<img[^>]*\ssrc="")(?!https?://|/|data:)([^""]+""[^>]*>)";
-            string imgReplacement = $"$1{projectName}/$2";
-            htmlContent = System.Text.RegularExpressions.Regex.Replace(htmlContent, imgPrefixPattern, imgReplacement);
-            previewHtml = System.Text.RegularExpressions.Regex.Replace(previewHtml, imgPrefixPattern, imgReplacement);
+            // Obrazki są kopiowane płasko (sama nazwa pliku), więc src też musi być płaski
+            string imgPrefixPattern = @"(<img[^>]*\ssrc="")(?!https?://|/|data:)([^""]+)("")";
+            string FlattenSrc(System.Text.RegularExpressions.Match m) =>
+                m.Groups[1].Value + projectName + "/" + Path.GetFileName(m.Groups[2].Value.Replace('\\', '/')) + m.Groups[3].Value;
+            htmlContent = System.Text.RegularExpressions.Regex.Replace(htmlContent, imgPrefixPattern, FlattenSrc);
+            previewHtml = System.Text.RegularExpressions.Regex.Replace(previewHtml, imgPrefixPattern, FlattenSrc);
             // ──────────────────────────────────────────────────────────────────
 
             return new
@@ -260,6 +256,7 @@ public static class ExportService
         var payload = new
         {
             projectName = project.ProjectName,
+            startCard   = project.StartCard?.Replace('\\', '/'),
             cards       = cardsData,
             titleCards  = titleData,
             imageCards  = imageData,
@@ -537,7 +534,7 @@ if(previewContent){
       node.innerHTML=node.innerHTML.replace(/\[\[([^\]]+)\]\]/g,(m,name)=>{
         return `<a style="color:var(--blue)" href="#" onclick="event.stopPropagation();
                 const t=DATA.cards.find(c=>pathToTitle(c.relativePath)==='${name}');
-                if(t)openModal(t);return false;">${name}</a>`;
+                if(t)focusCard(t);return false;">${name}</a>`;
       });
     });
   } else {
@@ -828,7 +825,7 @@ function openModal(card){
         ev.preventDefault();
         const text=a.textContent;
         const target=DATA.cards.find(c=>pathToTitle(c.relativePath)===text);
-        if(target) openModal(target);
+        if(target) goToCard(target);
       });
     } else {
       a.setAttribute('target','_blank');
@@ -848,7 +845,7 @@ function openModal(card){
       ev.preventDefault();
       const name=a.dataset.target;
       const target=DATA.cards.find(c=>pathToTitle(c.relativePath)===name);
-      if(target) openModal(target);
+      if(target) goToCard(target);
     });
   });
 
@@ -859,6 +856,30 @@ function closeModal(e){
   if(e && e.target!==document.getElementById('modal-backdrop')) return;
   document.getElementById('modal-backdrop').classList.remove('open');
   currentModalPath=null;
+}
+
+// ── FOCUS CARD (link → move view to card) ─────────────────────────────
+function goToCard(card){
+  document.getElementById('modal-backdrop').classList.remove('open');
+  currentModalPath=null;
+  focusCard(card);
+}
+function focusCard(card, instant){
+  const {w,h}=cardDimensions(card);
+  const vpw=boardWrap.clientWidth, vph=boardWrap.clientHeight;
+  zoom=Math.min(MAX_ZOOM,Math.max(MIN_ZOOM,Math.min(1,(vpw-80)/w,(vph-80)/h)));
+  panX=vpw/2-(card.boardX+w/2)*zoom;
+  panY=vph/2-(card.boardY+h/2)*zoom;
+  if(!instant){
+    board.style.transition='transform .35s ease';
+    setTimeout(()=>{ board.style.transition=''; },400);
+  }
+  applyTransform();
+  const el=[...board.querySelectorAll('.card')].find(e=>e.dataset.path===card.relativePath);
+  if(el){
+    el.style.boxShadow='0 0 0 3px #fff';
+    setTimeout(()=>{ el.style.boxShadow=''; },1200);
+  }
 }
 
 // ── IMAGE MODAL ───────────────────────────────────────────────────────
@@ -878,7 +899,10 @@ document.addEventListener('keydown',e=>{
 
 // ── INIT ──────────────────────────────────────────────────────────────
 buildBoard();
-requestAnimationFrame(fitAll);
+requestAnimationFrame(()=>{
+  const start=DATA.startCard?DATA.cards.find(c=>c.relativePath===DATA.startCard):null;
+  if(start) focusCard(start,true); else fitAll();
+});
 </script>
 </body>
 </html>

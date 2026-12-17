@@ -164,6 +164,8 @@ public static class FileService
         StringComparison.OrdinalIgnoreCase));
         if (card != null)
         {
+            if (string.Equals(project.StartCard?.Replace('\\', '/'), card.RelativePath.Replace('\\', '/'), StringComparison.OrdinalIgnoreCase))
+                project.StartCard = newRelativePath.Replace('\\', '/');
             card.RelativePath = newRelativePath.Replace('\\', '/');
             SaveProject(project);
         }
@@ -307,6 +309,31 @@ public static class FileService
         // Normalize separators
         string normalized = relativePath.Replace('/', Path.DirectorySeparatorChar);
         return Path.GetFullPath(Path.Combine(rootFolder, normalized));
+    }
+
+    /// <summary>
+    /// Finds an image referenced from a note. Tries the note folder, then each parent folder,
+    /// checking both "dir/src" and "dir/.images/&lt;file name&gt;". Returns null if not found.
+    /// </summary>
+    public static string? ResolveImagePath(string? noteFolder, string src)
+    {
+        if (string.IsNullOrWhiteSpace(noteFolder) || string.IsNullOrWhiteSpace(src)) return null;
+        src = Uri.UnescapeDataString(src.Trim()).Replace('/', Path.DirectorySeparatorChar);
+        string fileName = Path.GetFileName(src);
+        try
+        {
+            var dir = new DirectoryInfo(noteFolder);
+            for (int i = 0; dir != null && i < 8; i++, dir = dir.Parent)
+            {
+                string direct = Path.GetFullPath(Path.Combine(dir.FullName, src));
+                if (File.Exists(direct)) return direct;
+                string inImages = Path.Combine(dir.FullName, ".images", fileName);
+                if (File.Exists(inImages)) return inImages;
+                if (File.Exists(Path.Combine(dir.FullName, ".apex"))) break; // project root
+            }
+        }
+        catch { }
+        return null;
     }
 
     /// <summary>

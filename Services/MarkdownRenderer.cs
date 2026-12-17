@@ -192,8 +192,8 @@ public static class MarkdownRenderer
             else if (noteFolder != null)
             {
                 // Ścieżka względna — rozwiąż względem folderu notatki
-                string fullPath = Path.GetFullPath(Path.Combine(noteFolder, src));
-                if (!File.Exists(fullPath))
+                string? fullPath = FileService.ResolveImagePath(noteFolder, src);
+                if (fullPath == null)
                 {
                     target.Add(new Run($"[Image not found: {src}]")
                     {

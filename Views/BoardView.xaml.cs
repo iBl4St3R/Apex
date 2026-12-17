@@ -109,8 +109,26 @@ namespace Apex.Views
             Project = project;
             _previewCache.StartWatching(project.RootFolder);
             RenderCards();
-            Dispatcher.BeginInvoke(new Action(FitAllCards),
+            Dispatcher.BeginInvoke(new Action(GoToStartView),
                 System.Windows.Threading.DispatcherPriority.Loaded);
+        }
+
+        /// <summary>Centers on the project's start card, or fits all cards if none is set.</summary>
+        public void GoToStartView()
+        {
+            if (Project?.StartCard is string start &&
+                Project.Cards.Any(c => string.Equals(c.RelativePath, start, StringComparison.OrdinalIgnoreCase)))
+            {
+                if (CanvasContainer.ActualWidth < 1 || CanvasContainer.ActualHeight < 1)
+                {
+                    // Layout not ready yet — try again later
+                    Dispatcher.BeginInvoke(new Action(GoToStartView), System.Windows.Threading.DispatcherPriority.Loaded);
+                    return;
+                }
+                FocusCard(start);
+            }
+            else
+                FitAllCards();
         }
 
         public void RefreshCards()
@@ -1098,8 +1116,8 @@ namespace Apex.Views
                 }
                 else if (noteFolder != null)
                 {
-                    string fullImgPath = Path.GetFullPath(Path.Combine(noteFolder, src));
-                    if (!File.Exists(fullImgPath)) return null;
+                    string? fullImgPath = FileService.ResolveImagePath(noteFolder, src);
+                    if (fullImgPath == null) return null;
                     uri = new Uri(fullImgPath, UriKind.Absolute);
                 }
                 else return null;
@@ -1856,6 +1874,16 @@ namespace Apex.Views
             var editItem = new MenuItem { Header = "Edit" };
             editItem.Click += (_, _) => CardEditRequested?.Invoke(card);
             menu.Items.Add(editItem);
+
+            bool isStart = Project != null && string.Equals(Project.StartCard, card.RelativePath, StringComparison.OrdinalIgnoreCase);
+            var startItem = new MenuItem { Header = "Start card", IsChecked = isStart };
+            startItem.Click += (_, _) =>
+            {
+                if (Project == null) return;
+                Project.StartCard = isStart ? null : card.RelativePath;
+                FileService.SaveProject(Project);
+            };
+            menu.Items.Add(startItem);
 
             var catItem = new MenuItem { Header = "Set category" };
             if (Project != null)

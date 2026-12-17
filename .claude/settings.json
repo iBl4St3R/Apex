@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "Bash(dotnet build)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "deny": [
+      "Read(bin/**)",
+      "Read(obj/**)",
+      "Read(publish/**)",
+      "Read(.vs/**)"
+    ]
+  }
+}

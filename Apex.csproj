@@ -8,6 +8,7 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>Apex</AssemblyName>
+    <Version>0.1.1</Version>
     <RootNamespace>Apex</RootNamespace>
 	<ApplicationIcon>Assets\favicon.ico</ApplicationIcon>
   </PropertyGroup>

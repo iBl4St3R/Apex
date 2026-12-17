@@ -107,7 +107,7 @@
                        Foreground="#A6ADC8"
                        HorizontalAlignment="Center"
                        Margin="0,8,0,0" />
-            <TextBlock Text="v 0.1.0 BETA"
+            <TextBlock Text="v 0.1.1 BETA"
            FontSize="8"
            Foreground="#4A4A78"
            HorizontalAlignment="Center"
