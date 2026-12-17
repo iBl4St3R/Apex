@@ -1,0 +1,314 @@
+Project tree generated on ˜r. 16.12.2026 11:24:09,17 
+ 
+Folder PATH listing for volume System
+Volume serial number is 425D-34C9
+C:.
+|   .gitattributes
+|   .gitignore
+|   Apex.csproj
+|   Apex.csproj.user
+|   Apex.sln
+|   App.xaml
+|   App.xaml.cs
+|   AssemblyInfo.cs
+|   compass_skeleton.txt
+|   dump_tree.bat
+|   LICENSE
+|   MainWindow.xaml
+|   MainWindow.xaml.cs
+|   ProjectSample.html
+|   project_tree.txt
+|   README.md
+|   
++---.claude
+|       settings.local.json
+|       
++---Assets
+|       favicon.ico
+|       
++---bin
+|   +---Debug
+|   |   \---net8.0-windows
+|   |           Apex.deps.json
+|   |           Apex.exe
+|   |           Apex.pdb
+|   |           Apex.runtimeconfig.json
+|   |           
+|   \---Release
+|       \---net8.0-windows
+|           \---win-x64
+|               |   Apex.deps.json
+|               |   Apex.exe
+|               |   Apex.pdb
+|               |   Apex.runtimeconfig.json
+|               |   createdump.exe
+|               |   
+|               +---cs
+|               |       
+|               +---de
+|               |       
+|               +---es
+|               |       
+|               +---fr
+|               |       
+|               +---it
+|               |       
+|               +---ja
+|               |       
+|               +---ko
+|               |       
+|               +---pl
+|               |       
+|               +---pt-BR
+|               |       
+|               +---publish
+|               |       Apex.exe
+|               |       Apex.pdb
+|               |       
+|               +---ru
+|               |       
+|               +---tr
+|               |       
+|               +---zh-Hans
+|               |       
+|               \---zh-Hant
+|                       
++---Models
+|       ApexProject.cs
+|       Category.cs
+|       ImageCard.cs
+|       NoteCard.cs
+|       NoteTemplate.cs
+|       Relation.cs
+|       TitleCard.cs
+|       
++---obj
+
+|   +---Debug
+|   |   \---net8.0-windows
+
+|   |       |   
+|   |       +---ref
+|   |       |       
+|   |       +---refint
+|   |       |       
+|   |       \---Views
+|   |               BoardView.baml
+|   |               BoardView.g.cs
+|   |               BoardView.g.i.cs
+|   |               CategoryManagerWindow.baml
+|   |               CategoryManagerWindow.g.cs
+|   |               CategoryManagerWindow.g.i.cs
+|   |               MergeViewer.baml
+|   |               MergeViewer.g.cs
+|   |               MergeViewer.g.i.cs
+|   |               NoteViewer.baml
+|   |               NoteViewer.g.cs
+|   |               NoteViewer.g.i.cs
+|   |               StartupWindow.baml
+|   |               StartupWindow.g.cs
+|   |               StartupWindow.g.i.cs
+|   |               StructureView.baml
+|   |               StructureView.g.cs
+|   |               StructureView.g.i.cs
+|   |               
+|   \---Release
+|       \---net8.0-windows
+|           \---win-x64
+|               |   .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+|               |   Apex.AssemblyInfo.cs
+|               |   Apex.AssemblyInfoInputs.cache
+|               |   Apex.assets.cache
+|               |   Apex.csproj.AssemblyReference.cache
+|               |   Apex.csproj.CoreCompileInputs.cache
+|               |   Apex.csproj.FileListAbsolute.txt
+|               |   Apex.csproj.Up2Date
+|               |   Apex.deps.json
+|               |   Apex.g.resources
+|               |   Apex.genbundle.cache
+|               |   Apex.GeneratedMSBuildEditorConfig.editorconfig
+|               |   Apex.genpublishdeps.cache
+|               |   Apex.genruntimeconfig.cache
+|               |   Apex.GlobalUsings.g.cs
+|               |   Apex.pdb
+|               |   Apex.sourcelink.json
+|               |   Apex_20o2bims_wpftmp.AssemblyInfo.cs
+|               |   Apex_20o2bims_wpftmp.AssemblyInfoInputs.cache
+|               |   Apex_20o2bims_wpftmp.assets.cache
+|               |   Apex_20o2bims_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+|               |   Apex_20o2bims_wpftmp.GlobalUsings.g.cs
+|               |   Apex_20o2bims_wpftmp.sourcelink.json
+|               |   Apex_jyqy1g4n_wpftmp.AssemblyInfo.cs
+|               |   Apex_jyqy1g4n_wpftmp.AssemblyInfoInputs.cache
+|               |   Apex_jyqy1g4n_wpftmp.assets.cache
+|               |   Apex_jyqy1g4n_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+|               |   Apex_jyqy1g4n_wpftmp.GlobalUsings.g.cs
+|               |   Apex_jyqy1g4n_wpftmp.sourcelink.json
+|               |   Apex_MarkupCompile.cache
+|               |   Apex_MarkupCompile.lref
+|               |   Apex_nxalduee_wpftmp.AssemblyInfo.cs
+|               |   Apex_nxalduee_wpftmp.AssemblyInfoInputs.cache
+|               |   Apex_nxalduee_wpftmp.assets.cache
+|               |   Apex_nxalduee_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+|               |   Apex_nxalduee_wpftmp.GlobalUsings.g.cs
+|               |   Apex_nxalduee_wpftmp.sourcelink.json
+|               |   Apex_ohszzbu0_wpftmp.AssemblyInfo.cs
+|               |   Apex_ohszzbu0_wpftmp.AssemblyInfoInputs.cache
+|               |   Apex_ohszzbu0_wpftmp.assets.cache
+|               |   Apex_ohszzbu0_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+|               |   Apex_ohszzbu0_wpftmp.GlobalUsings.g.cs
+|               |   Apex_ohszzbu0_wpftmp.sourcelink.json
+|               |   Apex_ubwbxr3x_wpftmp.AssemblyInfo.cs
+|               |   Apex_ubwbxr3x_wpftmp.AssemblyInfoInputs.cache
+|               |   Apex_ubwbxr3x_wpftmp.assets.cache
+|               |   Apex_ubwbxr3x_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+|               |   Apex_ubwbxr3x_wpftmp.GlobalUsings.g.cs
+|               |   Apex_ubwbxr3x_wpftmp.sourcelink.json
+|               |   App.baml
+|               |   App.g.cs
+|               |   apphost.exe
+|               |   GeneratedInternalTypeHelper.g.cs
+|               |   MainWindow.baml
+|               |   MainWindow.g.cs
+|               |   PublishOutputs.93cc3183a1.txt
+|               |   PublishOutputs.ced00c7a2e.txt
+|               |   PublishOutputs.e6ee17efcd.txt
+|               |   singlefilehost.exe
+|               |   
+|               +---ref
+|               |       
+|               +---refint
+|               |       
+|               \---Views
+|                       BoardView.baml
+|                       BoardView.g.cs
+|                       CategoryManagerWindow.baml
+|                       CategoryManagerWindow.g.cs
+|                       MergeViewer.baml
+|                       MergeViewer.g.cs
+|                       NoteViewer.baml
+|                       NoteViewer.g.cs
+|                       StartupWindow.baml
+|                       StartupWindow.g.cs
+|                       StructureView.baml
+|                       StructureView.g.cs
+|                       
++---ProjectSample
+|       
++---publish
+|   |   Apex.deps.json
+|   |   Apex.exe
+|   |   Apex.pdb
+|   |   Apex.runtimeconfig.json
+|   |   createdump.exe
+|   |   
+|   +---cs
+|   |       
+|   +---de
+|   |       
+|   +---es
+|   |       
+|   +---fr
+|   |       
+|   +---it
+|   |       
+|   +---ja
+|   |       
+|   +---ko
+|   |       
+|   +---pl
+|   |       
+|   +---pt-BR
+|   |       
+|   +---ru
+|   |       
+|   +---tr
+|   |       
+|   +---zh-Hans
+|   |       
+|   \---zh-Hant
+|           
++---Services
+|       ConnectionResolver.cs
+|       ExportService.cs
+|       FileService.cs
+|       MarkdownRenderer.cs
+|       PreviewCache.cs
+|       TemplateService.cs
+|       
++---ViewModels
+\---Views
+        BoardView.xaml
+        BoardView.xaml.cs
+        CategoryManagerWindow.xaml
+        CategoryManagerWindow.xaml.cs
+        MergeViewer.xaml
+        MergeViewer.xaml.cs
+        NewNoteDialog.cs
+        NoteViewer.xaml
+        NoteViewer.xaml.cs
+        RelationSettingsDialog.cs
+        StartupWindow.xaml
+        StartupWindow.xaml.cs
+        StructureView.xaml
+        StructureView.xaml.cs
+        TemplateManagerWindow.cs
+        TitleCardDialog.cs
+        WikiLinkSelector.cs
+        
+ 
+ 
+=============================================== 
+C# files list with sizes (sorted by size, largest first): 
+=============================================== 
+ 
+Views\BoardView.xaml.cs - 130.3 KB
+Services\ExportService.cs - 39.1 KB
+Views\NoteViewer.xaml.cs - 38.5 KB
+Services\MarkdownRenderer.cs - 30.4 KB
+Views\StructureView.xaml.cs - 29.2 KB
+MainWindow.xaml.cs - 26.1 KB
+Views\TitleCardDialog.cs - 24.1 KB
+obj\Release\net8.0-windows\win-x64\MainWindow.g.cs - 18.7 KB
+obj\Debug\net8.0-windows\MainWindow.g.i.cs - 18.6 KB
+obj\Debug\net8.0-windows\MainWindow.g.cs - 18.6 KB
+obj\Release\net8.0-windows\win-x64\Views\NoteViewer.g.cs - 15.5 KB
+obj\Debug\net8.0-windows\Views\NoteViewer.g.cs - 15.5 KB
+obj\Debug\net8.0-windows\Views\NoteViewer.g.i.cs - 15.5 KB
+Services\FileService.cs - 12.8 KB
+Views\CategoryManagerWindow.xaml.cs - 11 KB
+Views\TemplateManagerWindow.cs - 8.5 KB
+obj\Debug\net8.0-windows\Views\CategoryManagerWindow.g.i.cs - 8.4 KB
+obj\Debug\net8.0-windows\Views\CategoryManagerWindow.g.cs - 8.4 KB
+obj\Release\net8.0-windows\win-x64\Views\CategoryManagerWindow.g.cs - 8.4 KB
+obj\Debug\net8.0-windows\Views\StructureView.g.i.cs - 8.2 KB
+obj\Debug\net8.0-windows\Views\StructureView.g.cs - 8.2 KB
+obj\Release\net8.0-windows\win-x64\Views\StructureView.g.cs - 8.2 KB
+Views\StartupWindow.xaml.cs - 8 KB
+obj\Debug\net8.0-windows\Views\BoardView.g.i.cs - 7.9 KB
+obj\Debug\net8.0-windows\Views\BoardView.g.cs - 7.9 KB
+obj\Release\net8.0-windows\win-x64\Views\BoardView.g.cs - 7.8 KB
+Services\TemplateService.cs - 7.5 KB
+Views\NewNoteDialog.cs - 6.7 KB
+Views\RelationSettingsDialog.cs - 6.2 KB
+obj\Debug\net8.0-windows\Views\StartupWindow.g.i.cs - 6.2 KB
+obj\Debug\net8.0-windows\Views\StartupWindow.g.cs - 6.2 KB
+obj\Release\net8.0-windows\win-x64\Views\StartupWindow.g.cs - 6.1 KB
+Views\WikiLinkSelector.cs - 5.8 KB
+obj\Debug\net8.0-windows\Views\MergeViewer.g.i.cs - 3.6 KB
+obj\Debug\net8.0-windows\Views\MergeViewer.g.cs - 3.6 KB
+Services\ConnectionResolver.cs - 3.6 KB
+obj\Release\net8.0-windows\win-x64\Views\MergeViewer.g.cs - 3.6 KB
+Services\PreviewCache.cs - 3.5 KB
+obj\Debug\net8.0-windows\GeneratedInternalTypeHelper.g.i.cs - 3 KB
+obj\Debug\net8.0-windows\GeneratedInternalTypeHelper.g.cs - 3 KB
+obj\Release\net8.0-windows\win-x64\GeneratedInternalTypeHelper.g.cs - 2.9 KB
+obj\Debug\net8.0-windows\App.g.cs - 2.6 KB
+obj\Debug\net8.0-windows\App.g.i.cs - 2.6 KB
+obj\Release\net8.0-windows\win-x64\App.g.cs - 2.5 KB
+App.xaml.cs - 2 KB
+Models\Relation.cs - 1.8 KB
+Models\ApexProject.cs - 1.4 KB
+Models\TitleCard.cs - 1.4 KB
+
+ 
